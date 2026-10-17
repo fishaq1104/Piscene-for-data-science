@@ -1,0 +1,49 @@
+services:
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: piscineds_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    networks:
+      - piscine_net
+
+networks:
+  piscine_net:
+    external: true
+    name: ex00_piscine_net
+    
+# services:
+#     pgadmin:
+#       image: dpage/pgadmin4
+#       container_name: piscineds_pgadmin
+#       environment:
+#         PGADMIN_DEFAULT_EMAIL: admin@admin.com
+#         PGADMIN_DEFAULT_PASSWORD: admin
+#       ports:
+#         - "8080:80"
+#       networks:
+#         - piscine_net
+
+#     postgres:
+#       image: postgres:16-alpine
+#       container_name: piscineds_needs
+#       restart: unless-stopped
+#       environment:
+#         POSTGRES_USER: fishaq
+#         POSTGRES_PASSWORD: mysecretpassword
+#         POSTGRES_DB: piscineds
+#       ports:
+#         - "5432:5432"
+#       volumes:
+#         - pgdata:/var/lib/postgresql/data
+#       networks:
+#         - piscine_net
+
+# volumes:
+#   pgdata:
+
+# networks:
+#   piscine_net:
