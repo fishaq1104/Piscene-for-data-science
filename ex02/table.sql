@@ -1,4 +1,4 @@
-CREATE TABLE data_2022_oct
+CREATE TABLE data_2022_oct(
     event_time   TIMESTAMP,
     event_type   VARCHAR(50),
     product_id   INTEGER,
